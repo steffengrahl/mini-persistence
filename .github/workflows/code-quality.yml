@@ -1,0 +1,45 @@
+name: Code quality
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  code-quality:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check PHP line endings
+        shell: bash
+        run: |
+          if git grep -I -n $'\r' HEAD -- '*.php'; then
+            echo 'PHP files must use LF line endings.'
+            exit 1
+          else
+            status=$?
+            [ "$status" -eq 1 ]
+          fi
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+          extensions: pdo
+          coverage: none
+      - name: Install dependencies
+        run: composer install --no-interaction --prefer-dist --no-progress
+      - name: Check for PHP source files
+        id: source
+        run: |
+          if [ -n "$(find src -type f -name '*.php' -print -quit)" ]; then
+            echo 'present=true' >> "$GITHUB_OUTPUT"
+          else
+            echo 'No PHP source files to check yet.'
+          fi
+      - name: PHPStan
+        if: steps.source.outputs.present == 'true'
+        run: vendor/bin/phpstan analyse --no-progress
+      - name: PHP_CodeSniffer
+        if: ${{ !cancelled() && steps.source.outputs.present == 'true' }}
+        run: vendor/bin/phpcs --standard=PSR12 src

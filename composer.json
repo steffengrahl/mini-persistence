@@ -1,0 +1,25 @@
+{
+    "name": "steffengrahl/mini-persistence",
+    "description": "A minimal persistence library.",
+    "type": "library",
+    "license": "MIT",
+    "require": {
+        "php": "^8.3",
+        "ext-pdo": "*"
+    },
+    "require-dev": {
+        "phpunit/phpunit": "^11.0",
+        "phpstan/phpstan": "^2.0",
+        "squizlabs/php_codesniffer": "^3.13"
+    },
+    "autoload": {
+        "psr-4": {
+            "Steffengrahl\\MiniPersistence\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Steffengrahl\\MiniPersistence\\Tests\\": "tests/"
+        }
+    }
+}
