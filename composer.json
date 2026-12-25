@@ -14,12 +14,12 @@
     },
     "autoload": {
         "psr-4": {
-            "Steffengrahl\\MiniPersistence\\": "src/"
+            "MiniPersistence\\": "src/"
         }
     },
     "autoload-dev": {
         "psr-4": {
-            "Steffengrahl\\MiniPersistence\\Tests\\": "tests/"
+            "MiniPersistence\\Tests\\": "tests/"
         }
     }
 }
