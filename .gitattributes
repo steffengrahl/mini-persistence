@@ -6,6 +6,8 @@
 /.github/ export-ignore
 /AGENTS.md export-ignore
 /CONTRIBUTING.md export-ignore
+/Dockerfile export-ignore
+/compose.yaml export-ignore
 /phpstan.neon export-ignore
 /tests/ export-ignore
 /src/.gitkeep export-ignore

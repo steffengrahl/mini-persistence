@@ -1,3 +1,7 @@
+# lokal dev environment
+Dockerfile
+compose.yaml
+
 /vendor/
 /composer.lock
 /.idea/
