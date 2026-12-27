@@ -25,10 +25,16 @@ jobs:
       - uses: shivammathur/setup-php@v2
         with:
           php-version: '8.3'
-          extensions: pdo
+          extensions: pdo, pdo_sqlite
           coverage: none
       - name: Install dependencies
         run: composer install --no-interaction --prefer-dist --no-progress
+      - name: Unit tests
+        if: ${{ !cancelled() }}
+        run: vendor/bin/phpunit --testsuite unit
+      - name: Integration tests
+        if: ${{ !cancelled() }}
+        run: vendor/bin/phpunit --testsuite integration
       - name: Check for PHP source files
         id: source
         run: |
@@ -42,4 +48,4 @@ jobs:
         run: vendor/bin/phpstan analyse --no-progress
       - name: PHP_CodeSniffer
         if: ${{ !cancelled() && steps.source.outputs.present == 'true' }}
-        run: vendor/bin/phpcs --standard=PSR12 src
+        run: vendor/bin/phpcs --standard=PSR12 src tests

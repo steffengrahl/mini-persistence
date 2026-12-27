@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<phpunit bootstrap="vendor/autoload.php" colors="true">
+    <testsuites>
+        <testsuite name="unit">
+            <file>tests/OrderDirectionTest.php</file>
+            <file>tests/EntityTraitTest.php</file>
+        </testsuite>
+        <testsuite name="integration">
+            <file>tests/BaseRepositoryTest.php</file>
+        </testsuite>
+    </testsuites>
+</phpunit>
