@@ -4,7 +4,7 @@ namespace MiniPersistence;
 
 trait EntityTrait
 {
-    private ?int $id;
+    private ?int $id = null;
 
     public function getId(): ?int
     {
