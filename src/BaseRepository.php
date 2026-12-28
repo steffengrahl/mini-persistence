@@ -58,20 +58,20 @@ class BaseRepository
     {
         $result = $this->findBy(criteria: $criteria, limit: 1);
 
-        return $result instanceof EntityInterface ? $result : null;
+        return $result[0] ?? null;
     }
 
     /**
      * @param array<array-key, mixed> $criteria
      * @param array<string, string> $orderBy
-     * @return EntityInterface|list<EntityInterface>|null
+     * @return list<EntityInterface>
      */
     public function findBy(
         array $criteria,
         array $orderBy = [],
         ?int $limit = null,
         ?int $offset = null
-    ): EntityInterface|array|null {
+    ): array {
         $tableName = $this->quoteIdentifier($this->tableName, 'Table name');
 
         if ($limit !== null && $limit < 0) {
@@ -119,11 +119,7 @@ class BaseRepository
             $results[] = $result;
         }
 
-        return match (count($results)) {
-            0 => null,
-            1 => $results[0],
-            default => $results,
-        };
+        return $results;
     }
 
     private function getOffsetClause(?int $offset): string

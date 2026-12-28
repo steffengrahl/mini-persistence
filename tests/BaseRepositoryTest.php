@@ -71,25 +71,25 @@ final class BaseRepositoryTest extends TestCase
         }
     }
 
-    public function testFindByReturnsNullWhenThereAreNoResults(): void
+    public function testFindByReturnsAnEmptyArrayWhenThereAreNoResults(): void
     {
-        self::assertNull($this->repository()->findBy(['name' => 'Nobody']));
+        self::assertSame([], $this->repository()->findBy(['name' => 'Nobody']));
     }
 
-    public function testFindByReturnsTheEntityWhenThereIsOneResult(): void
+    public function testFindByReturnsAnArrayWithTheEntityWhenThereIsOneResult(): void
     {
-        $entity = $this->repository()->findBy(['id' => 1]);
+        $entities = $this->repository()->findBy(['id' => 1]);
 
-        self::assertInstanceOf(TestEntity::class, $entity);
-        self::assertSame(1, $entity->getId());
-        self::assertSame('Ada', $entity->name);
+        self::assertCount(1, $entities);
+        self::assertInstanceOf(TestEntity::class, $entities[0]);
+        self::assertSame(1, $entities[0]->getId());
+        self::assertSame('Ada', $entities[0]->name);
     }
 
     public function testFindByReturnsAnArrayWhenThereAreMultipleResults(): void
     {
         $entities = $this->repository()->findBy([], ['id' => 'ASC']);
 
-        self::assertIsArray($entities);
         self::assertSame([1, 2, 3], $this->entityIds($entities));
     }
 
@@ -101,20 +101,33 @@ final class BaseRepositoryTest extends TestCase
         self::assertSame(2, $entity->getId());
     }
 
+    public function testFindOneByReturnsNullWhenThereAreNoResults(): void
+    {
+        self::assertNull($this->repository()->findOneBy(['name' => 'Nobody']));
+    }
+
+    public function testFindOneByReturnsOnlyOneEntityWhenThereAreMultipleResults(): void
+    {
+        $entity = $this->repository()->findOneBy(['display-name' => 'Shared']);
+
+        self::assertInstanceOf(TestEntity::class, $entity);
+        self::assertContains($entity->getId(), [2, 3]);
+    }
+
     public function testFindByReturnsAllRowsWhenCriteriaAreEmpty(): void
     {
         $entities = $this->repository()->findBy([]);
 
-        self::assertIsArray($entities);
         self::assertCount(3, $entities);
     }
 
     public function testFindByUsesCriteriaToSelectRows(): void
     {
-        $entity = $this->repository()->findBy(['name' => 'Linus']);
+        $entities = $this->repository()->findBy(['name' => 'Linus']);
 
-        self::assertInstanceOf(TestEntity::class, $entity);
-        self::assertSame(3, $entity->getId());
+        self::assertCount(1, $entities);
+        self::assertInstanceOf(TestEntity::class, $entities[0]);
+        self::assertSame(3, $entities[0]->getId());
     }
 
     public function testFindReturnsNullWhenThereIsNoResult(): void
@@ -134,7 +147,6 @@ final class BaseRepositoryTest extends TestCase
     {
         $entities = $this->repository()->findBy(['deleted_at' => null], ['id' => 'ASC']);
 
-        self::assertIsArray($entities);
         self::assertSame([1, 3], $this->entityIds($entities));
     }
 
@@ -142,20 +154,18 @@ final class BaseRepositoryTest extends TestCase
     {
         $entities = $this->repository()->findBy([], ['id' => 'ASC'], limit: 2, offset: 1);
 
-        self::assertIsArray($entities);
         self::assertSame([2, 3], $this->entityIds($entities));
     }
 
     public function testFindBySupportsZeroLimitAndOffset(): void
     {
-        self::assertNull($this->repository()->findBy([], ['created_at' => 'DESC'], limit: 0, offset: 0));
+        self::assertSame([], $this->repository()->findBy([], ['created_at' => 'DESC'], limit: 0, offset: 0));
     }
 
     public function testFindByNormalizesOrderDirectionAndAllowsNoDirection(): void
     {
         $entities = $this->repository()->findBy([], ['created_at' => 'asc', 'id' => '']);
 
-        self::assertIsArray($entities);
         self::assertSame([1, 3, 2], $this->entityIds($entities));
     }
 
@@ -166,7 +176,6 @@ final class BaseRepositoryTest extends TestCase
             ['sort-order' => 'DESC']
         );
 
-        self::assertIsArray($entities);
         self::assertSame([3, 2], $this->entityIds($entities));
     }
 
