@@ -296,7 +296,7 @@ final class BaseRepositoryTest extends TestCase
     {
         $this->expectException(InvalidArgumentException::class);
 
-        new class($this->pdo) extends BaseRepository {
+        new class ($this->pdo) extends BaseRepository {
             public function __construct(PDO $pdo)
             {
                 parent::__construct($pdo, \stdClass::class);
