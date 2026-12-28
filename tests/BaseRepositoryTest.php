@@ -179,18 +179,25 @@ final class BaseRepositoryTest extends TestCase
         self::assertSame([3, 2], $this->entityIds($entities));
     }
 
-    public function testFindSupportsHyphenatedTableAndPrimaryKeyNames(): void
+    public function testFindSupportsHyphenatedTableName(): void
     {
-        $this->pdo->exec('CREATE TABLE `user-records` (`record-id` INTEGER PRIMARY KEY)');
-        $this->pdo->exec('INSERT INTO `user-records` (`record-id`) VALUES (42)');
+        $repository = $this->hyphenatedTableRepository();
+        $entity = $repository->find(42);
 
-        $repository = $this->repository();
-        $repository->useTableName('user-records');
-        $repository->usePrimaryKey('record-id');
-
-        self::assertInstanceOf(TestEntity::class, $repository->find(42));
+        self::assertInstanceOf(TestEntity::class, $entity);
+        self::assertSame(42, $entity->getId());
+        self::assertSame('Ada', $entity->name);
     }
 
+    public function testFindBySupportsHyphenatedTableName(): void
+    {
+        $entities = $this->hyphenatedTableRepository()->findBy(
+            ['name' => 'Ada'],
+            ['id' => 'DESC']
+        );
+
+        self::assertSame([44, 42], $this->entityIds($entities));
+    }
 
     #[DataProvider('invalidPagination')]
     public function testFindByRejectsInvalidPagination(?int $limit, ?int $offset): void
@@ -269,16 +276,6 @@ final class BaseRepositoryTest extends TestCase
         $repository->find(1);
     }
 
-    public function testFindByRejectsInvalidPrimaryKey(): void
-    {
-        $repository = $this->repository();
-        $repository->usePrimaryKey('id OR 1=1');
-
-        $this->expectException(InvalidArgumentException::class);
-
-        $repository->find(1);
-    }
-
     public function testPdoExceptionsFromAnActualDatabaseFailureArePreserved(): void
     {
         $repository = $this->repository();
@@ -301,5 +298,26 @@ final class BaseRepositoryTest extends TestCase
     private function repository(): TestRepository
     {
         return new TestRepository($this->pdo);
+    }
+
+    private function hyphenatedTableRepository(): TestRepository
+    {
+        $this->pdo->exec(<<<'SQL'
+            CREATE TABLE `user-records` (
+                id INTEGER PRIMARY KEY,
+                name TEXT NOT NULL
+            )
+            SQL);
+        $this->pdo->exec(<<<'SQL'
+            INSERT INTO `user-records` (id, name) VALUES
+                (42, 'Ada'),
+                (43, 'Grace'),
+                (44, 'Ada')
+            SQL);
+
+        $repository = $this->repository();
+        $repository->useTableName('user-records');
+
+        return $repository;
     }
 }

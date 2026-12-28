@@ -12,7 +12,6 @@ use RuntimeException;
 class BaseRepository
 {
     protected string $tableName = '';
-    protected string $primaryKey = 'id';
 
     private readonly IdentifierQuoter $identifierQuoter;
 
@@ -31,7 +30,7 @@ class BaseRepository
     public function find(int $id): ?EntityInterface
     {
         $tableName = $this->quoteIdentifier($this->tableName, 'Table name');
-        $primaryKey = $this->quoteIdentifier($this->primaryKey, 'Primary key');
+        $primaryKey = $this->quoteIdentifier('id', 'Primary key');
 
         $query = "SELECT * FROM {$tableName} WHERE {$primaryKey} = :id;";
         $statement = $this->prepareStatement($query);

@@ -20,9 +20,4 @@ final class TestRepository extends BaseRepository
     {
         $this->tableName = $tableName;
     }
-
-    public function usePrimaryKey(string $primaryKey): void
-    {
-        $this->primaryKey = $primaryKey;
-    }
 }
