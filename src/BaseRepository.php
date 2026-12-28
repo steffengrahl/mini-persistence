@@ -9,7 +9,7 @@ use PDOStatement;
 use InvalidArgumentException;
 use RuntimeException;
 
-class BaseRepository
+abstract class BaseRepository
 {
     protected string $tableName = '';
 
@@ -26,6 +26,21 @@ class BaseRepository
 
         $this->identifierQuoter = $identifierQuoter ?? new MySqlIdentifierQuoter();
     }
+
+    public function save(EntityInterface $entity): void
+    {
+        if ($entity->getId() === null) {
+            $this->insert($entity);
+
+            return;
+        }
+
+        $this->update($entity);
+    }
+
+    abstract protected function insert(EntityInterface $entity): void;
+
+    abstract protected function update(EntityInterface $entity): void;
 
     public function find(int $id): ?EntityInterface
     {

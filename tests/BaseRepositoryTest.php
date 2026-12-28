@@ -259,11 +259,57 @@ final class BaseRepositoryTest extends TestCase
         $this->repository()->findBy(['id' => ['not', 'supported']]);
     }
 
+    public function testSaveInsertsAnEntityWithoutAnId(): void
+    {
+        $repository = $this->repository();
+        $entity = new TestEntity();
+
+        $repository->save($entity);
+
+        self::assertSame($entity, $repository->insertedEntity);
+        self::assertNull($repository->updatedEntity);
+    }
+
+    public function testSaveUpdatesAnEntityWithAnId(): void
+    {
+        $repository = $this->repository();
+        $entity = new TestEntity(1);
+
+        $repository->save($entity);
+
+        self::assertNull($repository->insertedEntity);
+        self::assertSame($entity, $repository->updatedEntity);
+    }
+
+    public function testSaveUpdatesAnEntityWithIdZero(): void
+    {
+        $repository = $this->repository();
+        $entity = new TestEntity(0);
+
+        $repository->save($entity);
+
+        self::assertNull($repository->insertedEntity);
+        self::assertSame($entity, $repository->updatedEntity);
+    }
+
     public function testRepositoryRejectsInvalidEntityClass(): void
     {
         $this->expectException(InvalidArgumentException::class);
 
-        new BaseRepository($this->pdo, \stdClass::class);
+        new class($this->pdo) extends BaseRepository {
+            public function __construct(PDO $pdo)
+            {
+                parent::__construct($pdo, \stdClass::class);
+            }
+
+            protected function insert(EntityInterface $entity): void
+            {
+            }
+
+            protected function update(EntityInterface $entity): void
+            {
+            }
+        };
     }
 
     public function testRepositoryRejectsInvalidTableNameBeforeQuerying(): void
