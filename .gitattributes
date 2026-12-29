@@ -8,6 +8,6 @@
 /CONTRIBUTING.md export-ignore
 /Dockerfile export-ignore
 /compose.yaml export-ignore
+/phpunit.xml export-ignore
 /phpstan.neon export-ignore
 /tests/ export-ignore
-/src/.gitkeep export-ignore
