@@ -4,5 +4,6 @@ compose.yaml
 /AGENTS.local.md
 
 /vendor/
+.phpunit.result.cache
 /composer.lock
 /.idea/
