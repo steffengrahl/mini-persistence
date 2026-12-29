@@ -4,6 +4,7 @@
         <testsuite name="unit">
             <file>tests/OrderDirectionTest.php</file>
             <file>tests/EntityTraitTest.php</file>
+            <file>tests/IdentifierQuoterTest.php</file>
         </testsuite>
         <testsuite name="integration">
             <file>tests/BaseRepositoryTest.php</file>

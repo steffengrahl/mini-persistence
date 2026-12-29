@@ -24,7 +24,10 @@ abstract class BaseRepository
             throw new InvalidArgumentException('The entity class must implement EntityInterface.');
         }
 
-        $this->identifierQuoter = $identifierQuoter ?? new MySqlIdentifierQuoter();
+        $this->identifierQuoter = $identifierQuoter ?? match ($this->pdo->getAttribute(PDO::ATTR_DRIVER_NAME)) {
+            'mysql' => new MySqlIdentifierQuoter(),
+            default => new StandardIdentifierQuoter(),
+        };
     }
 
     public function save(EntityInterface $entity): void
