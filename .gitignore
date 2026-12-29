@@ -1,6 +1,7 @@
 # lokal dev environment
 Dockerfile
 compose.yaml
+/AGENTS.local.md
 
 /vendor/
 /composer.lock
