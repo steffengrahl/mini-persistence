@@ -1,5 +1,5 @@
 ---
-title: Einführung
+title: Erste Schritte
 nav_order: 1
 permalink: /de/
 ---
