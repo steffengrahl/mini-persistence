@@ -1,0 +1,14 @@
+title: Mini Persistence
+description: A lightweight persistence helper for PHP.
+
+remote_theme: just-the-docs/just-the-docs
+
+plugins:
+  - jekyll-remote-theme
+
+search_enabled: true
+color_scheme: light
+
+aux_links:
+  GitHub Repository:
+    - https://github.com/steffengrahl/mini-persistence
