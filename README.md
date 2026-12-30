@@ -7,6 +7,8 @@ Mini Persistence is a small PHP library that helps you read database rows as PHP
 
 It is a lightweight repository helper, not a full ORM: it does not create your tables or implement concrete insert, update, and delete operations. You create and maintain your database schema separately. Concrete repositories provide the abstract `insert()` and `update()` implementations, and `save()` dispatches entities to one of them based on whether the entity has an ID.
 
+For a working example, see the [mini-persistence-demo](https://github.com/steffengrahl/mini-persistence-demo) repository.
+
 ## Table of Contents
 
 - [Requirements](#requirements)
