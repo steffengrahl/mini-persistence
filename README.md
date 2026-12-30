@@ -9,6 +9,8 @@ It is a lightweight repository helper, not a full ORM: it does not create your t
 
 For a working example, see the [mini-persistence-demo](https://github.com/steffengrahl/mini-persistence-demo) repository.
 
+[Deutsch](README.de.md)
+
 ## Table of Contents
 
 - [Requirements](#requirements)
@@ -18,6 +20,7 @@ For a working example, see the [mini-persistence-demo](https://github.com/steffe
   - [MariaDB](#mariadb)
   - [MySQL](#mysql)
   - [PostgreSQL](#postgresql)
+- [Documentation](#documentation)
 - [Contributing](#contributing)
 - [License](#license)
 
@@ -503,6 +506,10 @@ foreach ($records as $record) {
 ```
 
 The first lookup uses the `id` primary-key column, the second looks for one matching property, and the third gets all matching rows as a list.
+
+## Documentation
+
+For more information, see the [Mini Persistence documentation](https://steffengrahl.github.io/mini-persistence/en/).
 
 ## Contributing
 
