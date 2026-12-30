@@ -1,11 +1,11 @@
 ---
-layout: default
 title: Documentation
+nav_exclude: true
 ---
 
 # Mini Persistence
 
 Choose your documentation language.
 
-- [English](en/)
-- [Deutsch](de/)
+- [English](_en/)
+- [Deutsch](_de/)

@@ -12,3 +12,35 @@ color_scheme: light
 aux_links:
   GitHub Repository:
     - https://github.com/steffengrahl/mini-persistence
+
+collections:
+  de:
+    output: true
+    permalink: /de/:path/
+
+  en:
+    output: true
+    permalink: /en/:path/
+
+just_the_docs:
+  collections:
+    de:
+      name: Deutsch
+      nav_fold: true
+
+    en:
+      name: English
+      nav_fold: true
+
+defaults:
+  - scope:
+      path: ""
+      type: de
+    values:
+      layout: default
+
+  - scope:
+      path: ""
+      type: en
+    values:
+      layout: default
