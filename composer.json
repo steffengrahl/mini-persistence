@@ -1,6 +1,13 @@
 {
     "name": "steffengrahl/mini-persistence",
     "description": "A minimal persistence library.",
+    "keywords": [
+        "php",
+        "pdo",
+        "persistence",
+        "repository",
+        "database"
+    ],
     "type": "library",
     "license": "MIT",
     "require": {
