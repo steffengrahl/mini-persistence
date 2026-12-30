@@ -7,5 +7,5 @@ nav_exclude: true
 
 Choose your documentation language.
 
-- [English](_en/)
-- [Deutsch](_de/)
+- [English]({{ site.baseurl }}/en/)
+- [Deutsch]({{ site.baseurl }}/de/)
