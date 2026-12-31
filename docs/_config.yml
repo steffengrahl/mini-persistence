@@ -10,7 +10,7 @@ search_enabled: true
 color_scheme: light
 
 aux_links:
-  GitHub Repository:
+  Mini Persistence on GitHub:
     - https://github.com/steffengrahl/mini-persistence
 
 collections:
