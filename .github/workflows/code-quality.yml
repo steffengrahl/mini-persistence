@@ -2,7 +2,24 @@ name: Code quality
 
 on:
   push:
+    paths:
+      - '**.php'
+      - 'composer.json'
+      - 'composer.lock'
+      - 'phpunit.xml*'
+      - 'phpstan.neon*'
+      - 'phpcs.xml*'
+      - '.github/workflows/code-quality.yml'
+
   pull_request:
+    paths:
+      - '**.php'
+      - 'composer.json'
+      - 'composer.lock'
+      - 'phpunit.xml*'
+      - 'phpstan.neon*'
+      - 'phpcs.xml*'
+      - '.github/workflows/code-quality.yml'
 
 permissions:
   contents: read
