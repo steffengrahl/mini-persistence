@@ -28,3 +28,6 @@ Mini Persistence takes a narrower approach. It provides repository methods for l
 This means less automation and fewer ORM-specific concepts for a project to adopt. Rather than imposing a comprehensive model for relationships, queries, and schema, Mini Persistence leaves these decisions to the application and supports data access where a repository helper is sufficient. This can be a good fit when you want to control SQL and the database schema yourself, or when you need only a lightweight way to access entities.
 
 Simplicity also comes with a clear boundary: for complex relationships, extensive change tracking, or many dynamic queries, you need to design the appropriate solutions yourself. If your project needs these tasks to be centrally automated, a full ORM such as Doctrine or Propel may be a better fit. Mini Persistence is particularly useful when you genuinely want its smaller feature set—not because the additional capabilities of larger ORMs are inherently unnecessary.
+
+Introduction • [Installation]({{ site.baseurl }}/en/getting-started/installation/)
+{: .center }
