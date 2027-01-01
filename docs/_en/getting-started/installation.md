@@ -43,5 +43,5 @@ require_once __DIR__ . '/lib/mini-persistence/src/BaseRepository.php';
 
 If you put the `src` directory somewhere else, update the path in each line. With this installation method, you are responsible for downloading new versions and replacing the PHP files when needed. Composer manages the files and dependencies for you, which is why it is more convenient for most projects.
 
-[Introduction]({{ site.baseurl }}/en/getting-started/introduction/) • Installation
+[Introduction]({{ site.baseurl }}/en/getting-started/introduction/) • Installation • [Quick Start]({{ site.baseurl }}/en/getting-started/quick_start/)
 {: .center }

@@ -29,5 +29,5 @@ Dadurch gibt es weniger Automatisierung und weniger ORM-spezifische Konzepte, di
 
 Die Einfachheit ist zugleich eine klare Grenze: Bei komplexen Beziehungen, umfangreicher Änderungsverfolgung oder vielen dynamischen Abfragen musst du die passenden Lösungen selbst gestalten. Wenn dein Projekt diese Aufgaben zentral automatisieren soll, kann ein vollständiges ORM wie Doctrine oder Propel besser passen. Mini Persistence ist besonders dann eine sinnvolle Wahl, wenn du den kleineren Funktionsumfang tatsächlich nutzen möchtest – nicht, weil die zusätzlichen Fähigkeiten großer ORMs grundsätzlich unnötig wären.
 
-Einführung • [Installation]({{ site.baseurl }}/de/erste-schritte/installation/)
+Einführung • [Installation]({{ site.baseurl }}/de/erste-schritte/installation/) • [Schnellstart]({{ site.baseurl }}/de/erste-schritte/schnellstart/)
 {: .center }
