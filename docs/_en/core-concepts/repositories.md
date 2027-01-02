@@ -24,7 +24,7 @@ parent::__construct($pdo, Note::class);
 $this->tableName = 'notes';
 ```
 
-This example shows only the basic setup. Since `BaseRepository` does not provide the insert and update operations, the concrete repository class must also implement the `insert()` and `update()` methods with its own SQL queries. The [Quick Start]({{ site.baseurl }}/en/getting-started/quick_start/) shows a complete example.
+This example shows only the basic setup. Since `BaseRepository` does not provide the insert and update operations, the concrete repository class must also implement the `insert()` and `update()` methods with its own SQL queries. The [Core Concepts > Quick Start]({{ site.baseurl }}/en/getting-started/quick_start/) shows a complete example.
 
 The PDO connection is created outside the repository and then passed to it. The repository does not create a connection or set up tables. It uses the connection it receives to run its database queries.
 

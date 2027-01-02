@@ -65,7 +65,7 @@ final class Note implements EntityInterface
 
 When a repository loads a database record, the columns are mapped to the matching properties by name. Your application code can then access the values through the getters. An object and a table row are not the same thing: the object first exists in PHP's memory. The repository handles communication with the database. In Mini Persistence, you add your own write queries to the repository to create and change records.
 
-The [Quick Start]({{ site.baseurl }}/en/getting-started/quick_start/) has a complete example with an entity and repository, including how to load, insert, and update records.
+The [Core Concepts > Quick Start]({{ site.baseurl }}/en/getting-started/quick_start/) has a complete example with an entity and repository, including how to load, insert, and update records.
 
 [Repositories]({{ site.baseurl }}/en/core-concepts/repositories/) • [Persistence]({{ site.baseurl }}/en/core-concepts/persistence/) • Entities
 {: .center }
