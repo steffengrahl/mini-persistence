@@ -1,3 +1,5 @@
+$link-hover-color: $link-color !default;
+
 a:hover,
 a:focus-visible {
   color: $link-hover-color;
