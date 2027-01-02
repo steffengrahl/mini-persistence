@@ -8,6 +8,25 @@
         "repository",
         "database"
     ],
+    "homepage": "https://steffengrahl.github.io/mini-persistence/",
+    "authors": [
+        {
+            "name": "Steffen Grahl",
+            "homepage": "https://steffengrahl.de/",
+            "role": "Developer"
+        }
+    ],
+    "support": {
+        "issues": "https://github.com/steffengrahl/mini-persistence/issues",
+        "source": "https://github.com/steffengrahl/mini-persistence",
+        "docs": "https://steffengrahl.github.io/mini-persistence/"
+    },
+    "funding": [
+        {
+            "type": "other",
+            "url": "https://steffengrahl.de/funding#mini-persistence"
+        }
+    ],
     "type": "library",
     "license": "MIT",
     "require": {
