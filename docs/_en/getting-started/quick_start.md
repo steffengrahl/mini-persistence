@@ -9,9 +9,9 @@ published: true
 
 This example focuses only on the PHP code. It assumes that you have already [included Mini Persistence]({{ site.baseurl }}/en/getting-started/installation/), created a PDO connection called `$pdo`, and created a `notes` table. The table has the columns `id`, `title`, `content`, `created_at`, and `updated_at`. `id` is the automatically assigned primary key: it uniquely identifies each database record. `title` and `content` contain text, while `created_at` and `updated_at` contain the date and time.
 
-## Create an entity
+## Define the PHP class for a database record
 
-An entity is a PHP object representing a database record. When Mini Persistence loads a database row, PDO maps its columns to properties with matching names: for example, the `title` column is assigned to the `$title` property, and `created_at` to `$created_at`. Property names must therefore match the column names. The properties remain private; getters and setters provide access to the rest of the application code.
+A [Core Concepts > Entity]({{ site.baseurl }}/en/core-concepts/entites/) is a PHP object representing a database record. When Mini Persistence loads a database row, PDO maps its columns to properties with matching names: for example, the `title` column is assigned to the `$title` property, and `created_at` to `$created_at`. Property names must therefore match the column names. The properties remain private; getters and setters provide access to the rest of the application code.
 
 `EntityTrait` also provides the private `$id` property along with `getId()` and `setId()`. It corresponds to the table's `id` primary key. Mini Persistence uses this key to load and update the correct database record. When you save a new object that does not yet have a database ID, a record is inserted and the newly assigned ID is stored on the object.
 
@@ -80,9 +80,9 @@ final class Note implements EntityInterface
 }
 ```
 
-## Create a repository for the table
+## Configure the table and PHP class
 
-The repository specifies the table and entity class. The three find methods come from `BaseRepository`. You need to add the write queries yourself: `insert()` adds a record, and `update()` changes an existing one. This example sets the timestamps to the current time when inserting or updating.
+The [Core Concepts > Repository]({{ site.baseurl }}/en/core-concepts/repositories/) specifies the table and entity class. The three find methods come from `BaseRepository`. You need to add the write queries yourself: `insert()` adds a record, and `update()` changes an existing one. This example sets the timestamps to the current time when inserting or updating.
 
 ```php
 <?php

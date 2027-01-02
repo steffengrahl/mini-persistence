@@ -63,7 +63,7 @@ final class Note implements EntityInterface
 }
 ```
 
-Wenn ein Repository einen Datenbankeintrag lädt, werden die Spalten anhand ihrer Namen den passenden Eigenschaften zugeordnet. Danach kann dein Anwendungscode mit den Gettern auf die Werte zugreifen. Ein Objekt und eine Tabellenzeile sind dabei nicht dasselbe: Das Objekt liegt zunächst im Arbeitsspeicher von PHP. Das Repository übernimmt die Kommunikation mit der Datenbank. Das Erstellen und Ändern von Datensätzen musst du in Mini Persistence mit eigenen Schreibabfragen im Repository ergänzen.
+Wenn ein [Repository]({{ site.baseurl }}/de/grundkonzepte/repositories/) einen Datenbankeintrag lädt, werden die Spalten anhand ihrer Namen den passenden Eigenschaften zugeordnet. Danach kann dein Anwendungscode mit den Gettern auf die Werte zugreifen. Ein Objekt und eine Tabellenzeile sind dabei nicht dasselbe: Das Objekt liegt zunächst im Arbeitsspeicher von PHP. Das Repository übernimmt die Kommunikation mit der Datenbank. Das Erstellen und Ändern von Datensätzen musst du in Mini Persistence mit eigenen Schreibabfragen im Repository ergänzen.
 
 Im [Erste Schritte > Schnellstart]({{ site.baseurl }}/de/erste-schritte/schnellstart/) findest du ein vollständiges Beispiel mit Entity, Repository sowie dem Laden, Einfügen und Aktualisieren von Einträgen.
 

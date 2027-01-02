@@ -9,9 +9,9 @@ published: true
 
 In diesem Beispiel geht es nur um den PHP-Code. Es wird angenommen, dass du Mini Persistence bereits [eingebunden]({{ site.baseurl }}/de/erste-schritte/installation/), eine PDO-Verbindung `$pdo` hergestellt und eine Tabelle `notes` angelegt hast. Die Tabelle hat die Spalten `id`, `title`, `content`, `created_at` und `updated_at`. `id` ist der automatisch vergebene Primärschlüssel: Er kennzeichnet jeden Datenbankeintrag eindeutig. `title` und `content` enthalten Text, `created_at` und `updated_at` Datum und Uhrzeit.
 
-## Eine Entity anlegen
+## PHP-Klasse für einen Datenbankeintrag anlegen
 
-Eine Entity ist ein PHP-Objekt für einen Datenbankeintrag. Wenn Mini Persistence eine Datenbankzeile lädt, ordnet PDO ihre Spalten anhand des Namens den gleichnamigen Eigenschaften zu: Die Spalte `title` landet zum Beispiel in der Eigenschaft `$title`, und `created_at` in `$created_at`. Deshalb müssen die Eigenschaftsnamen zu den Spaltennamen passen. Die Eigenschaften bleiben privat; Getter und Setter bilden den Zugriff für den übrigen Anwendungscode.
+Eine [Grundkonzepte > Entität]({{ site.baseurl }}/de/grundkonzepte/entitaeten/) ist ein PHP-Objekt für einen Datenbankeintrag. Wenn Mini Persistence eine Datenbankzeile lädt, ordnet PDO ihre Spalten anhand des Namens den gleichnamigen Eigenschaften zu: Die Spalte `title` landet zum Beispiel in der Eigenschaft `$title`, und `created_at` in `$created_at`. Deshalb müssen die Eigenschaftsnamen zu den Spaltennamen passen. Die Eigenschaften bleiben privat; Getter und Setter bilden den Zugriff für den übrigen Anwendungscode.
 
 `EntityTrait` stellt außerdem die private Eigenschaft `$id` mit `getId()` und `setId()` bereit. Sie entspricht dem Primärschlüssel `id` der Tabelle. Mini Persistence verwendet diesen Schlüssel zum Laden und Aktualisieren des richtigen Datenbankeintrags; bei einem neuen Objekt ohne Datenbank-ID wird beim Speichern ein Eintrag eingefügt und die neu vergebene ID übernommen.
 
@@ -80,9 +80,9 @@ final class Note implements EntityInterface
 }
 ```
 
-## Ein Repository für die Tabelle erstellen
+## Tabelle und PHP-Klasse festlegen
 
-Das Repository legt die Tabelle und die Entity-Klasse fest. Die drei Suchmethoden kommen von `BaseRepository`. Die Schreibabfragen musst du selbst ergänzen: `insert()` fügt einen Eintrag ein, `update()` ändert einen vorhandenen. Die Zeitpunkte setzt dieses Beispiel beim Einfügen und Aktualisieren auf die aktuelle Zeit.
+Das [Grundkonzepte > Repository]({{ site.baseurl }}/de/grundkonzepte/repositories/) legt die Tabelle und die Entity-Klasse fest. Die drei Suchmethoden kommen von `BaseRepository`. Die Schreibabfragen musst du selbst ergänzen: `insert()` fügt einen Eintrag ein, `update()` ändert einen vorhandenen. Die Zeitpunkte setzt dieses Beispiel beim Einfügen und Aktualisieren auf die aktuelle Zeit.
 
 ```php
 <?php

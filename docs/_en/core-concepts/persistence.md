@@ -26,7 +26,7 @@ The package does not automatically track changes to entity objects. It also does
 
 For example, you can load a note, change its text with a setter, and then call `save()`. The change is only stored permanently if your `update()` method runs a suitable SQL query. The same applies to a new note and `insert()`.
 
-The [Core Concepts > Quick Start]({{ site.baseurl }}/en/getting-started/quick_start/) shows a complete example with search methods and custom write queries for inserting and updating records. 
+The [Getting Started > Quick Start]({{ site.baseurl }}/en/getting-started/quick_start/) shows a complete example with search methods and custom write queries for inserting and updating records.
 
 [Entities]({{ site.baseurl }}/en/core-concepts/entites/) • [Repositories]({{ site.baseurl }}/en/core-concepts/repositories/) • Persistence
 {: .center }

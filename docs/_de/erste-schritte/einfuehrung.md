@@ -9,9 +9,9 @@ published: true
 
 ## Daten zwischen Datenbank und Anwendung
 
-Eine relationale Datenbank speichert Informationen in Tabellen und Zeilen. PHP-Anwendungen arbeiten dagegen meist mit Objekten, die Daten und Verhalten zusammenfassen. Persistenz bezeichnet den Teil einer Anwendung, der solche Daten dauerhaft speichert und später wieder verfügbar macht. Dabei geht es nicht nur um das Übertragen einzelner Werte: Die Anwendung muss auch festlegen, wie ihre Objekte zu den Tabellen passen und wie Änderungen zurück in die Datenbank gelangen.
+Eine relationale Datenbank speichert Informationen in Tabellen und Zeilen. PHP-Anwendungen arbeiten dagegen meist mit Objekten, die Daten und Verhalten zusammenfassen. [Grundkonzepte > Persistenz]({{ site.baseurl }}/de/grundkonzepte/persistenz/) bezeichnet den Teil einer Anwendung, der solche Daten dauerhaft speichert und später wieder verfügbar macht. Dabei geht es nicht nur um das Übertragen einzelner Werte: Die Anwendung muss auch festlegen, wie ihre Objekte zu den Tabellen passen und wie Änderungen zurück in die Datenbank gelangen.
 
-Mini Persistence setzt an einer kleinen, klar umrissenen Stelle dieser Verbindung an. Mit PDO lädt die Bibliothek Datenbankzeilen als Entities und stellt dafür Repository-Helfer bereit. Ein Repository bündelt den Zugriff auf eine bestimmte Art von Entity; so kann Anwendungscode beispielsweise einen Datensatz über seine ID oder anhand einfacher Kriterien suchen, statt diese Zugriffsdetails an vielen Stellen zu verteilen. Die Entities und Repositories bleiben dabei PHP-Code deiner Anwendung.
+Mini Persistence setzt an einer kleinen, klar umrissenen Stelle dieser Verbindung an. Mit PDO lädt die Bibliothek Datenbankzeilen als [Grundkonzepte > Entitäten]({{ site.baseurl }}/de/grundkonzepte/entitaeten/) und stellt dafür [Grundkonzepte > Repositories]({{ site.baseurl }}/de/grundkonzepte/repositories/) bereit. Ein Repository bündelt den Zugriff auf eine bestimmte Art von Entity; so kann Anwendungscode beispielsweise einen Datensatz über seine ID oder anhand einfacher Kriterien suchen, statt diese Zugriffsdetails an vielen Stellen zu verteilen. Die Entities und Repositories bleiben dabei PHP-Code deiner Anwendung.
 
 ## Was ein ORM übernimmt
 

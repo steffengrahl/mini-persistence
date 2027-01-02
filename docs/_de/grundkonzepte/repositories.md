@@ -13,7 +13,7 @@ Eine Datenbankverbindung und ein Repository sind zwei verschiedene Dinge. Die Ve
 
 Du kannst dir die Verbindung wie eine Leitung zur Datenbank vorstellen. Das Repository ist dann der Teil deiner Anwendung, der über diese Leitung gezielt mit den gespeicherten Daten arbeitet. Es nimmt der Anwendung nicht die Datenbank ab und enthält auch nicht selbst die Daten. Stattdessen bietet es passende Methoden an, zum Beispiel um eine Notiz zu laden oder zu speichern.
 
-Repositories werden häufig einer Entität oder einer Tabelle zugeordnet. So kann ein `NoteRepository` die Abfragen für die Tabelle `notes` und die Entitätsklasse `Note` übernehmen. Die Entität beschreibt dabei die Daten eines einzelnen Eintrags; das Repository kümmert sich darum, wie diese Daten aus der Datenbank geladen oder dorthin geschrieben werden.
+Repositories werden häufig einer [Entität]({{ site.baseurl }}/de/grundkonzepte/entitaeten/) oder einer Tabelle zugeordnet. So kann ein `NoteRepository` die Abfragen für die Tabelle `notes` und die Entitätsklasse `Note` übernehmen. Die Entität beschreibt dabei die Daten eines einzelnen Eintrags; das Repository kümmert sich darum, wie diese Daten aus der Datenbank geladen oder dorthin geschrieben werden.
 
 ## Repositories in Mini Persistence
 
@@ -65,5 +65,5 @@ Die Methode `save()` entscheidet anhand des Primärschlüssels der Entität, wel
 
 Du kannst außerdem eigene Methoden für Abfragen ergänzen, die nicht zu den drei allgemeinen Suchmethoden passen, etwa eine Methode zum Zählen von Einträgen oder eine Suche mit speziellen Bedingungen. So bleiben die Datenbankabfragen für eine Entität an einer Stelle gesammelt.
 
-[Entitäten]({{ site.baseurl }}/de/grundkonzepte/entitaeten/) • Persistenz • Repositories
+[Entitäten]({{ site.baseurl }}/de/grundkonzepte/entitaeten/) • [Persistenz]({{ site.baseurl }}/de/grundkonzepte/persistenz/) • Repositories
 {: .center }

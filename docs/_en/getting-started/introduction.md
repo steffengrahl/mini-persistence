@@ -9,9 +9,9 @@ published: true
 
 ## Data between the database and the application
 
-A relational database stores information in tables and rows. PHP applications, on the other hand, usually work with objects that bring data and behavior together. Persistence is the part of an application that stores such data permanently and makes it available again later. This is about more than transferring individual values: the application also needs to define how its objects correspond to tables and how changes make their way back to the database.
+A relational database stores information in tables and rows. PHP applications, on the other hand, usually work with objects that bring data and behavior together. [Core Concepts > Persistence]({{ site.baseurl }}/en/core-concepts/persistence/) is the part of an application that stores such data permanently and makes it available again later. This is about more than transferring individual values: the application also needs to define how its objects correspond to tables and how changes make their way back to the database.
 
-Mini Persistence focuses on a small, clearly defined part of this connection. Using PDO, the library loads database rows as entities and provides repository helpers for that purpose. A repository groups access to a particular kind of entity; for example, application code can find a record by its ID or by simple criteria instead of spreading those access details across many places. The entities and repositories remain PHP code in your application.
+Mini Persistence focuses on a small, clearly defined part of this connection. Using PDO, the library loads database rows as [Core Concepts > Entities]({{ site.baseurl }}/en/core-concepts/entites/) and provides [Core Concepts > Repositories]({{ site.baseurl }}/en/core-concepts/repositories/) for that purpose. A repository groups access to a particular kind of entity; for example, application code can find a record by its ID or by simple criteria instead of spreading those access details across many places. The entities and repositories remain PHP code in your application.
 
 ## What an ORM handles
 

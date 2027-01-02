@@ -13,7 +13,7 @@ A database connection and a repository are two different things. The connection 
 
 You can think of the connection as a line to the database. The repository is the part of your application that uses this line to work with the stored data. It does not replace the database or contain the data itself. Instead, it provides suitable methods, for example to load or save a note.
 
-Repositories are often associated with an entity or a table. For example, a `NoteRepository` can handle queries for the `notes` table and the `Note` entity class. The entity describes the data for one record; the repository takes care of how that data is loaded from or written to the database.
+Repositories are often associated with an [entity]({{ site.baseurl }}/en/core-concepts/entites/) or a table. For example, a `NoteRepository` can handle queries for the `notes` table and the `Note` entity class. The entity describes the data for one record; the repository takes care of how that data is loaded from or written to the database.
 
 ## Repositories in Mini Persistence
 
@@ -24,7 +24,7 @@ parent::__construct($pdo, Note::class);
 $this->tableName = 'notes';
 ```
 
-This example shows only the basic setup. Since `BaseRepository` does not provide the insert and update operations, the concrete repository class must also implement the `insert()` and `update()` methods with its own SQL queries. The [Core Concepts > Quick Start]({{ site.baseurl }}/en/getting-started/quick_start/) shows a complete example.
+This example shows only the basic setup. Since `BaseRepository` does not provide the insert and update operations, the concrete repository class must also implement the `insert()` and `update()` methods with its own SQL queries. The [Getting Started > Quick Start]({{ site.baseurl }}/en/getting-started/quick_start/) shows a complete example.
 
 The PDO connection is created outside the repository and then passed to it. The repository does not create a connection or set up tables. It uses the connection it receives to run its database queries.
 
