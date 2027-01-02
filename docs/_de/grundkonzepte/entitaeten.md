@@ -67,5 +67,5 @@ Wenn ein Repository einen Datenbankeintrag lädt, werden die Spalten anhand ihre
 
 Im [Erste Schritte > Schnellstart]({{ site.baseurl }}/de/erste-schritte/schnellstart/) findest du ein vollständiges Beispiel mit Entity, Repository sowie dem Laden, Einfügen und Aktualisieren von Einträgen.
 
-Entitäten
+Entitäten • [Repositories]({{ site.baseurl }}/de/grundkonzepte/repositories/)
 {: .center }

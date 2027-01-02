@@ -67,5 +67,5 @@ When a repository loads a database record, the columns are mapped to the matchin
 
 The [Quick Start]({{ site.baseurl }}/en/getting-started/quick_start/) has a complete example with an entity and repository, including how to load, insert, and update records.
 
-Entities
+Entities • [Repositories]({{ site.baseurl }}/en/core-concepts/repositories/)
 {: .center }
