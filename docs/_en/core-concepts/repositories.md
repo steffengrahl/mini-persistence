@@ -65,5 +65,5 @@ The `save()` method uses the entity's primary key to decide which write method t
 
 You can also add your own methods for queries that do not fit the three general search methods, such as a method that counts records or a search with specific conditions. This keeps the database queries for an entity together in one place.
 
-[Entities]({{ site.baseurl }}/en/core-concepts/entites/) • Repositories
+[Entities]({{ site.baseurl }}/en/core-concepts/entites/) • [Persistence]({{ site.baseurl }}/en/core-concepts/persistence/) • Repositories
 {: .center }

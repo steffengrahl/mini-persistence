@@ -65,5 +65,5 @@ Die Methode `save()` entscheidet anhand des Primärschlüssels der Entität, wel
 
 Du kannst außerdem eigene Methoden für Abfragen ergänzen, die nicht zu den drei allgemeinen Suchmethoden passen, etwa eine Methode zum Zählen von Einträgen oder eine Suche mit speziellen Bedingungen. So bleiben die Datenbankabfragen für eine Entität an einer Stelle gesammelt.
 
-[Entitäten]({{ site.baseurl }}/de/grundkonzepte/entitaeten/) • Repositories
+[Entitäten]({{ site.baseurl }}/de/grundkonzepte/entitaeten/) • Persistenz • Repositories
 {: .center }
