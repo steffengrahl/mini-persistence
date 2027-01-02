@@ -7,7 +7,7 @@ plugins:
   - jekyll-remote-theme
 
 search_enabled: true
-color_scheme: light
+color_scheme: mini-light
 
 aux_links:
   Mini Persistence on GitHub:
